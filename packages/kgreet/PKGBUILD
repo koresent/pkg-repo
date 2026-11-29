@@ -1,6 +1,6 @@
 # Maintainer: koresent <https://github.com/koresent>
 pkgname=kgreet
-pkgver=0.1.0.r12.g0cc423a
+pkgver=0.1.0.r13.g12f40aa
 pkgrel=1
 pkgdesc="Wayland greetd login greeter built with GTK4 and gtk4-layer-shell"
 arch=('x86_64')
