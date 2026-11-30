@@ -1,6 +1,6 @@
 # Maintainer: koresent <https://github.com/koresent>
 pkgname=streamdeck
-pkgver=0.1.0.r5.ge116c07
+pkgver=0.1.0.r6.g583a65a
 pkgrel=1
 pkgdesc="Wayland-native Stream Deck service and GUI"
 arch=('x86_64')
