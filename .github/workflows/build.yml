@@ -52,7 +52,8 @@ jobs:
             meson pkgconf wayland-protocols wayland wlroots0.20 \
             nlohmann-json tomlplusplus libei libdisplay-info libinput \
             libpipewire sdbus-cpp stb libevdev gtk4 acl attr jemalloc \
-            xcb-util-wm xorg-xwayland gdk-pixbuf2 pango harfbuzz perl
+            xcb-util-wm xorg-xwayland gdk-pixbuf2 pango harfbuzz perl \
+            asar
 
       - name: Update package version on dispatch
         if: github.event_name == 'repository_dispatch'
