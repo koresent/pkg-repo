@@ -42,10 +42,16 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           if ! git diff --quiet packages/; then
+            UPDATED_PKGS=$(git diff --name-only packages/ | cut -d/ -f2 | sort -u | paste -sd', ' -)
             git add packages/
             git commit -m "chore(pkg): bump upstream releases"
             git push origin main
-            gh workflow run build.yml --ref main
+            if [ "${{ github.event_name }}" = "schedule" ]; then
+              TRIGGER="schedule (${UPDATED_PKGS})"
+            else
+              TRIGGER="${{ github.event_name }} (${UPDATED_PKGS})"
+            fi
+            gh workflow run build.yml --ref main -f trigger="$TRIGGER"
           else
             echo "All upstream release packages are up-to-date."
           fi

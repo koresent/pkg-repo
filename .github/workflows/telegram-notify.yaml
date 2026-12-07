@@ -23,6 +23,10 @@ jobs:
           BRANCH: ${{ github.event.workflow_run.head_branch }}
           REPO_NAME: ${{ github.repository }}
           ACTOR: ${{ github.event.workflow_run.actor.login }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT_NAME: ${{ github.event.workflow_run.event }}
+          DISPLAY_TITLE: ${{ github.event.workflow_run.display_title }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
             echo "TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID is not configured in repository secrets."
@@ -41,15 +45,40 @@ jobs:
             *)         ICON="ℹ️" ;;
           esac
 
+          case "$EVENT_NAME" in
+            schedule)
+              TRIGGER="schedule"
+              ;;
+            repository_dispatch|workflow_dispatch)
+              TRIGGER="${DISPLAY_TITLE:-$EVENT_NAME}"
+              ;;
+            push)
+              CHANGED_PKGS=$(curl -fsSL \
+                -H "Authorization: Bearer ${GITHUB_TOKEN}" \
+                -H "Accept: application/vnd.github+json" \
+                "https://api.github.com/repos/${REPO_NAME}/commits/${HEAD_SHA}" \
+                | jq -r '[.files[]?.filename | select(startswith("packages/")) | split("/")[1]] | unique | join(", ")' 2>/dev/null || true)
+              if [ -n "$CHANGED_PKGS" ]; then
+                TRIGGER="push (${CHANGED_PKGS})"
+              else
+                TRIGGER="push"
+              fi
+              ;;
+            *)
+              TRIGGER="${EVENT_NAME:-unknown}"
+              ;;
+          esac
+
           WF_ESC=$(escape_html "$WORKFLOW_NAME")
           CONC_ESC=$(escape_html "$CONCLUSION")
           REPO_ESC=$(escape_html "$REPO_NAME")
           BRANCH_ESC=$(escape_html "$BRANCH")
           ACTOR_ESC=$(escape_html "$ACTOR")
+          TRIG_ESC=$(escape_html "$TRIGGER")
 
-          TEXT=$(printf '%s\n\n<b>Repository:</b> <code>%s</code>\n<b>Branch:</b> <code>%s</code>\n<b>Actor:</b> <code>%s</code>\n\n<a href="%s">Open Workflow Run</a>' \
+          TEXT=$(printf '%s\n\n<b>Repository:</b> <code>%s</code>\n<b>Branch:</b> <code>%s</code>\n<b>Trigger:</b> <code>%s</code>\n<b>Actor:</b> <code>%s</code>\n\n<a href="%s">Open Workflow Run</a>' \
             "${ICON} <b>${WF_ESC} #${RUN_NUMBER}</b> — <code>${CONC_ESC}</code>" \
-            "${REPO_ESC}" "${BRANCH_ESC}" "${ACTOR_ESC}" "${RUN_URL}")
+            "${REPO_ESC}" "${BRANCH_ESC}" "${TRIG_ESC}" "${ACTOR_ESC}" "${RUN_URL}")
 
           curl -s --fail-with-body -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             -d "chat_id=${TELEGRAM_CHAT_ID}" \

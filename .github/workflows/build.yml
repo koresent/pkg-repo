@@ -1,5 +1,13 @@
 name: Build & Deploy Pacman Repository
 
+run-name: >-
+  ${{
+    github.event_name == 'repository_dispatch' && format('package: {0}', github.event.client_payload.package || 'unknown') ||
+    github.event_name == 'workflow_dispatch' && format('{0}', inputs.trigger || 'manual') ||
+    github.event_name == 'push' && 'push' ||
+    'Build & Deploy Pacman Repository'
+  }}
+
 on:
   push:
     branches:
@@ -12,6 +20,11 @@ on:
     types:
       - package-updated
   workflow_dispatch:
+    inputs:
+      trigger:
+        description: 'Trigger source'
+        required: false
+        default: 'manual'
 
 permissions:
   contents: write
