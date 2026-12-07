@@ -1,6 +1,6 @@
 # Maintainer: koresent <https://github.com/koresent>
 pkgname=kshot
-pkgver=0.1.0.r21.g0e0fd3b
+pkgver=0.1.0.r22.gbb373c0
 pkgrel=1
 pkgdesc="Native Wayland screenshot and annotation utility with interactive crop, pin, and editing suite"
 arch=('x86_64')
