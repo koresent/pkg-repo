@@ -45,12 +45,19 @@ jobs:
             *)         ICON="ℹ️" ;;
           esac
 
+          INNER_TRIGGER=""
+          if [[ "$WORKFLOW_NAME" == "Build & Deploy Pacman Repository ("*")"* ]]; then
+            INNER_TRIGGER=${WORKFLOW_NAME#"Build & Deploy Pacman Repository ("}
+            INNER_TRIGGER=${INNER_TRIGGER%")"}
+            WORKFLOW_NAME="Build & Deploy Pacman Repository"
+          fi
+
           case "$EVENT_NAME" in
             schedule)
               TRIGGER="schedule"
               ;;
             repository_dispatch|workflow_dispatch)
-              TRIGGER="${DISPLAY_TITLE:-$EVENT_NAME}"
+              TRIGGER="${INNER_TRIGGER:-${DISPLAY_TITLE:-$EVENT_NAME}}"
               ;;
             push)
               CHANGED_PKGS=$(curl -fsSL \
