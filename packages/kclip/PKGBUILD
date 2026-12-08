@@ -6,7 +6,7 @@ pkgdesc="Wayland clipboard manager with rich TTY integration and history"
 arch=('x86_64')
 url="https://github.com/koresent/kclip"
 license=('GPL3')
-depends=('glibc' 'gcc-libs')
+depends=('glibc' 'gcc-libs' 'gtk4' 'gtk4-layer-shell')
 optdepends=(
     'wl-clipboard: Wayland clipboard command line utilities'
 )
