@@ -2,7 +2,7 @@
 # Contributor: Sivasubramanian Ramanathan <sivasub987@gmail.com>
 
 pkgname=learnharness-bin
-pkgver=0.9.1
+pkgver=0.9.2
 pkgrel=1
 pkgdesc="Agent harness for adaptive teaching, practice, and a knowledge graph"
 arch=('x86_64')
