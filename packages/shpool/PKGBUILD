@@ -2,7 +2,7 @@
 # Contributor: tarball <bootctl@gmail.com>
 
 pkgname=shpool
-pkgver=0.11.7
+pkgver=0.11.8
 pkgrel=1
 pkgdesc='Lightweight terminal session persistence daemon'
 arch=('x86_64')
