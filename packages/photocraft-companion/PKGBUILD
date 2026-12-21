@@ -36,7 +36,7 @@ source=(
 )
 sha256sums=(
     'SKIP'
-    '8f562c12ef1a6da64707c39dd47b7aeaab17a32cd5bd916e44e379ef35b2f741'
+    'dc489cc19ef75a67b0f4733a7507151fa3829bed1c63c89ce8dd53c9048e44f4'
     'af8bb2c1a388aa3662f7c995be0d125055c9e12b5c1bfefc44a8d651e120fc4d'
 )
 

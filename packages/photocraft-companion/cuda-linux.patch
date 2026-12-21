@@ -81,7 +81,7 @@
 
 --- a/crates/overlay_ui/src/overlay/launchers.rs
 +++ b/crates/overlay_ui/src/overlay/launchers.rs
-@@ -50,18 +50,17 @@
+@@ -115,19 +115,18 @@
          app.manager_icons_calibrated = false;
      }
      let connected = app.is_connected.load(Ordering::Relaxed);
@@ -97,6 +97,7 @@
  
      let is_pinned = app.offline_modal.is_pinned;
      let mut viewport = egui::ViewportBuilder::default()
+         .with_app_id("photocraft-companion")
          .with_decorations(false)
          .with_transparent(true)
 -        .with_resizable(false)
@@ -104,23 +105,6 @@
          .with_taskbar(false) // Floating toolbar must NOT create an item on Windows Taskbar!
          .with_inner_size(initial_size)
          .with_title("PhotoCraft Toolbar");
-
---- a/crates/overlay_ui/src/manager/tabs/plugins.rs
-+++ b/crates/overlay_ui/src/manager/tabs/plugins.rs
-@@ -418,6 +418,13 @@
-                                                 cmd.arg("--create-dirs")
-                                                     .arg("-L")
-                                                     .arg("-f")
-+                                                    .arg("--retry")
-+                                                    .arg("5")
-+                                                    .arg("--retry-delay")
-+                                                    .arg("2")
-+                                                    .arg("--retry-connrefused")
-+                                                    .arg("-C")
-+                                                    .arg("-")
-                                                     .arg("-o")
-                                                     .arg(&part_file_worker)
-                                                     .arg(&url_clone);
 
 --- a/crates/overlay_ui/src/store.rs
 +++ b/crates/overlay_ui/src/store.rs
