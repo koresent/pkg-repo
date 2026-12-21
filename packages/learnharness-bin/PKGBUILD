@@ -47,10 +47,12 @@ optdepends=('python: read the bundled learning-data skill from a shell')
 options=('!strip' '!debug')
 source=(
   "learnharness-${pkgver}.svg::https://raw.githubusercontent.com/amosblomqvist/learnharness/v${pkgver}/build/icon-flat.svg"
+  "learnharness-${pkgver}-LICENSE::https://raw.githubusercontent.com/amosblomqvist/learnharness/v${pkgver}/LICENSE"
   'disable-auto-update.patch'
 )
 source_x86_64=("learnharness-${pkgver}.deb::https://github.com/amosblomqvist/learnharness/releases/download/v${pkgver}/LearnHarness-${pkgver}-amd64.deb")
 sha256sums=(
+  'SKIP'
   'SKIP'
   'SKIP'
 )
@@ -84,6 +86,6 @@ package() {
   install -Dm644 "${srcdir}/learnharness-${pkgver}.svg" \
     "${pkgdir}/usr/share/icons/hicolor/scalable/apps/learnharness.svg"
 
-  install -Dm644 "${standalone}/LICENSE" \
+  install -Dm644 "${srcdir}/learnharness-${pkgver}-LICENSE" \
     "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
 }
