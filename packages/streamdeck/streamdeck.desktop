@@ -1,9 +1,0 @@
-[Desktop Entry]
-Name=StreamDeck
-Comment=Wayland-native Stream Deck service and GUI
-Exec=streamdeck
-Icon=streamdeck
-Terminal=false
-Type=Application
-Categories=Utility;HardwareSettings;
-Keywords=streamdeck;elgato;macro;wayland;
