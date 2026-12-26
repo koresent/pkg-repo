@@ -1,6 +1,6 @@
 # Maintainer: koresent <https://github.com/koresent>
 pkgname=browser-toolkit
-pkgver=0.1.0.r38.g5911dd1
+pkgver=0.1.0.r40.g51064b4
 pkgrel=1
 pkgdesc="Auditing, testing, and fixing toolkit for UserStyles and UserScripts using Zen Browser profile"
 arch=('any')
