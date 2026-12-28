@@ -1,6 +1,6 @@
 # Maintainer: koresent <https://github.com/koresent>
 pkgname=sweep
-pkgver=0.1.0.r5.ga8874ae
+pkgver=0.1.0.r6.g072d8c4
 pkgrel=1
 pkgdesc="Non-destructive cache, temp, and build artifact cleaner with process guards"
 arch=('x86_64')

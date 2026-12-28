@@ -1,6 +1,6 @@
 # Maintainer: koresent <https://github.com/koresent>
 pkgname=kclip
-pkgver=0.1.0.r11.ge3bdbcb
+pkgver=0.1.0.r12.g27350ed
 pkgrel=1
 pkgdesc="Wayland clipboard manager with rich TTY integration and history"
 arch=('x86_64')
