@@ -44,8 +44,7 @@ prepare() {
   sed 's|{{{espanso_path}}}|/usr/bin/espanso|g' espanso/src/res/linux/systemd.service \
     > espanso.service
 
-  sed 's/Icon=icon/Icon=espanso/g' espanso/src/res/linux/espanso.desktop \
-    > espanso.desktop
+  cp espanso/src/res/linux/espanso.desktop espanso.desktop
 }
 
 build() {
@@ -66,7 +65,7 @@ package() {
   install -Dm644 -t "${pkgdir}/usr/lib/systemd/user" espanso.service
   install -Dm644 -t "${pkgdir}/usr/share/applications" espanso.desktop
   install -Dm644 -t "${pkgdir}/usr/share/doc/espanso" ./*.md
-  install -Dm644 espanso/src/res/linux/icon.png \
+  install -Dm644 espanso/src/res/linux/espanso.png \
     "${pkgdir}/usr/share/pixmaps/espanso.png"
   if [[ -f LICENSE ]]; then
     install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
