@@ -2,7 +2,7 @@
 # Contributor: Noctalia Team <team@noctalia.dev>
 
 pkgname=xdg-desktop-portal-umbriel-git
-pkgver=0.1.0.r118.8ee4078
+pkgver=0.1.0.r121.f342600
 pkgrel=1
 pkgdesc='xdg-desktop-portal backend for the Umbriel compositor'
 arch=('x86_64')
