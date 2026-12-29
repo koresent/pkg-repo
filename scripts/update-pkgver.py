@@ -29,6 +29,7 @@ RELEASE_MAP = {
     "tabletist": "igor-alexandrov/tabletist",
     "streamtube": "Avaneesh-Inamdar/Stream-Tube-Desktop",
     "learnharness-bin": "amosblomqvist/learnharness",
+    "espanso-wayland": "espanso/espanso",
 }
 
 def get_repo_commit_info(repo: str, explicit_commit: str = None) -> tuple[int, str]:
