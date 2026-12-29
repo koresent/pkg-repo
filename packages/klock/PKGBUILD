@@ -1,6 +1,6 @@
 # Maintainer: koresent <https://github.com/koresent>
 pkgname=klock
-pkgver=0.1.0.r26.g23d420f
+pkgver=0.1.0.r27.g3aa6285
 pkgrel=1
 pkgdesc="Wayland session lockscreen matching kgreet styling"
 arch=('x86_64')
