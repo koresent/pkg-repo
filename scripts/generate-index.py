@@ -19,9 +19,9 @@ def parse_pkgbuild(pkgbuild_path):
         content = f.read()
 
     for key in ["pkgname", "pkgver", "pkgrel", "pkgdesc", "url"]:
-        match = re.search(rf'^{key}=["\']?([^"\'\n]+)["\']?', content, re.MULTILINE)
+        match = re.search(rf'^{key}=(?:"([^"\n]*)"|\'([^\'\n]*)\'|([^\s"\']+))', content, re.MULTILINE)
         if match:
-            info[key] = match.group(1).strip()
+            info[key] = next(g for g in match.groups() if g is not None).strip()
     arch_match = re.search(r'^arch=\(([^)]+)\)', content, re.MULTILINE)
     if arch_match:
         arch_val = arch_match.group(1).replace("'", "").replace('"', '').strip()
