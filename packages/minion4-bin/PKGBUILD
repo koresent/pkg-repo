@@ -1,0 +1,56 @@
+# Maintainer: koresent <https://github.com/koresent>
+
+pkgname=minion4-bin
+pkgver=4.2.1
+pkgrel=1
+pkgdesc="Official addon manager for The Elder Scrolls Online (Minion 4 Open Beta)"
+arch=('x86_64')
+url="https://sir.insidi.at/or/vault/minion-4-open-beta/"
+license=('GPL-3.0-or-later')
+depends=(
+  'alsa-lib'
+  'glib2'
+  'glibc'
+  'gtk3'
+  'hicolor-icon-theme'
+  'libx11'
+  'libxext'
+  'libxi'
+  'libxrender'
+  'libxtst'
+  'libxxf86vm'
+  'zlib'
+)
+provides=('minion' 'minion4')
+conflicts=('minion' 'minion-bin' 'minion4')
+options=('!strip' '!debug')
+noextract=("minion-${pkgver}-linux.tar.gz")
+source=(
+  "minion-${pkgver}-linux.tar.gz::https://sir.insidi.at/or/vault/minion-4-open-beta/download/linux-archive"
+  'minion.desktop'
+)
+sha256sums=(
+  'bd4932d3b9e07417e22affd6ea72e949ae3547de4904479f04331083bc2b3bf8'
+  'SKIP'
+)
+
+package() {
+  install -d "${pkgdir}/opt/minion"
+  bsdtar -xf "${srcdir}/minion-${pkgver}-linux.tar.gz" -C "${pkgdir}/opt/minion"
+
+  install -d "${pkgdir}/usr/bin"
+  cat <<'EOF' > "${pkgdir}/usr/bin/minion"
+#!/bin/sh
+# Avoid startup freezes when GVFS hangs.
+export GIO_USE_VFS="${GIO_USE_VFS:-local}"
+exec /opt/minion/bin/Minion "$@"
+EOF
+  chmod 755 "${pkgdir}/usr/bin/minion"
+
+  install -Dm644 "${srcdir}/minion.desktop" \
+    "${pkgdir}/usr/share/applications/minion.desktop"
+  install -Dm644 "${pkgdir}/opt/minion/lib/Minion.png" \
+    "${pkgdir}/usr/share/icons/hicolor/64x64/apps/minion.png"
+  install -Dm644 "${pkgdir}/opt/minion/share/doc/copyright" \
+    "${pkgdir}/usr/share/licenses/${pkgname}/copyright"
+}
